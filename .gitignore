@@ -1,0 +1,7 @@
+# Ignore everything by default
+*
+
+# Allow only README, workflow JSON, and .gitignore
+!.gitignore
+!README.md
+!*.json

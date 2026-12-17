@@ -1,0 +1,805 @@
+{
+  "name": "EstateAssist AI - Lead Management.",
+  "nodes": [
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "1e7ap1C7dRPlmxmz3t5JhjZCoxgzg4BH-edYwzTYVz4g",
+          "mode": "list",
+          "cachedResultName": "EstateAssist AI CRM",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1e7ap1C7dRPlmxmz3t5JhjZCoxgzg4BH-edYwzTYVz4g/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Leads",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1e7ap1C7dRPlmxmz3t5JhjZCoxgzg4BH-edYwzTYVz4g/edit#gid=0"
+        },
+        "filtersUI": {
+          "values": [
+            {
+              "lookupColumn": "phone",
+              "lookupValue": "={{ $('Normalize Incoming Message').item.json.phone }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        704,
+        -96
+      ],
+      "id": "14502575-3a33-4fa7-9e98-2def392c3b80",
+      "name": "Find Existing Lead",
+      "alwaysOutputData": true,
+      "retryOnFail": false,
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "aIc4SB823ps9oGfs",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 4
+          },
+          "conditions": [
+            {
+              "id": "76748ad0-fdac-4c0f-8071-90c8530dc0a2",
+              "leftValue": "={{ Object.keys($json).length > 0 }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.4,
+      "position": [
+        848,
+        -96
+      ],
+      "id": "be181468-e438-41aa-8016-6660322e4a84",
+      "name": "Lead Exists?"
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "1e7ap1C7dRPlmxmz3t5JhjZCoxgzg4BH-edYwzTYVz4g",
+          "mode": "list",
+          "cachedResultName": "EstateAssist AI CRM",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1e7ap1C7dRPlmxmz3t5JhjZCoxgzg4BH-edYwzTYVz4g/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Leads",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1e7ap1C7dRPlmxmz3t5JhjZCoxgzg4BH-edYwzTYVz4g/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "phone": "={{ $('Normalize Incoming Message').item.json.phone }}",
+            "name": "={{ $('Normalize Incoming Message').item.json.name }}",
+            "first_message": "={{ $('Normalize Incoming Message').item.json.message }}",
+            "last_message": "={{ $('Normalize Incoming Message').item.json.message }}",
+            "stage": "New",
+            "intent": "New Enquiry",
+            "created_at": "={{ $('Normalize Incoming Message').item.json.timestamp }}",
+            "updated_at": "={{ $('Normalize Incoming Message').item.json.timestamp }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "phone",
+              "displayName": "phone",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "name",
+              "displayName": "name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "first_message",
+              "displayName": "first_message",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "last_message",
+              "displayName": "last_message",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "stage",
+              "displayName": "stage",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "location",
+              "displayName": "location",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "budget",
+              "displayName": "budget",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "property_type",
+              "displayName": "property_type",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "intent",
+              "displayName": "intent",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "created_at",
+              "displayName": "created_at",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "updated_at",
+              "displayName": "updated_at",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        1040,
+        -16
+      ],
+      "id": "483115ac-12f4-4445-8a07-81e95a58bd93",
+      "name": "Create New Lead",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "aIc4SB823ps9oGfs",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "550e0d94-878e-4b3a-ac14-dbf20bd505d4",
+              "name": "phone",
+              "value": "={{ ($json.body.WaId || $json.body.From || $json.body.phone || '').replace(/\\D/g, '') }}",
+              "type": "string"
+            },
+            {
+              "id": "276043a5-3156-4eaa-8b52-720df37bae72",
+              "name": "name",
+              "value": "={{ $json.body.ProfileName || $json.body.name || 'WhatsApp Lead' }}",
+              "type": "string"
+            },
+            {
+              "id": "a7234383-5dbb-4677-a7d4-92601f630de0",
+              "name": "message",
+              "value": "={{ $json.body.Body || $json.body.message || '' }}",
+              "type": "string"
+            },
+            {
+              "id": "49de609c-5f32-4062-9602-e0eaf79b3efe",
+              "name": "timestamp",
+              "value": "={{ $now.toISO() }}",
+              "type": "string"
+            },
+            {
+              "id": "b72569ad-9864-41e0-8c50-76acf6938a9e",
+              "name": "channel",
+              "value": "={{ $json.body.From ? 'whatsapp' : 'webhook' }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        128,
+        -80
+      ],
+      "id": "3db7530b-0ae0-44d5-9efc-62802a3345e0",
+      "name": "Normalize Incoming Message"
+    },
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "estateassist-incoming",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.3,
+      "position": [
+        -48,
+        -80
+      ],
+      "id": "2ab4e74c-b31a-4040-b23e-e3c8c5a907f8",
+      "name": "Webhook",
+      "webhookId": "79e5dcfb-dd7d-4e5e-9c54-aefb0d4c7dfd"
+    },
+    {
+      "parameters": {
+        "operation": "update",
+        "documentId": {
+          "__rl": true,
+          "value": "1e7ap1C7dRPlmxmz3t5JhjZCoxgzg4BH-edYwzTYVz4g",
+          "mode": "list",
+          "cachedResultName": "EstateAssist AI CRM",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1e7ap1C7dRPlmxmz3t5JhjZCoxgzg4BH-edYwzTYVz4g/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Leads",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1e7ap1C7dRPlmxmz3t5JhjZCoxgzg4BH-edYwzTYVz4g/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "phone": "={{ $json.phone }}",
+            "last_message": "={{ $('Normalize Incoming Message').item.json.message }}",
+            "updated_at": "={{ $('Normalize Incoming Message').item.json.timestamp }}",
+            "stage": "={{ $json.stage === 'Booked' || $('Edit Fields').first().json.stage === 'Booked' ? 'Booked' : ($json.stage === 'Engaged' || $('Edit Fields').first().json.stage === 'Engaged' ? 'Engaged' : 'New') }}",
+            "budget": "={{ $('Edit Fields').first().json.budget || $json.budget || '' }}",
+            "location": "={{ $('Edit Fields').first().json.location || $json.location || '' }}",
+            "property_type": "={{ $('Edit Fields').first().json.property_type || $json.property_type || '' }}",
+            "intent": "={{ $('Edit Fields').first().json.intent }}"
+          },
+          "matchingColumns": [
+            "phone"
+          ],
+          "schema": [
+            {
+              "id": "phone",
+              "displayName": "phone",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "name",
+              "displayName": "name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "first_message",
+              "displayName": "first_message",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "last_message",
+              "displayName": "last_message",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "stage",
+              "displayName": "stage",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "location",
+              "displayName": "location",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "budget",
+              "displayName": "budget",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "property_type",
+              "displayName": "property_type",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "intent",
+              "displayName": "intent",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "created_at",
+              "displayName": "created_at",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "updated_at",
+              "displayName": "updated_at",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "row_number",
+              "displayName": "row_number",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "number",
+              "canBeUsedToMatch": true,
+              "readOnly": true,
+              "removed": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        1040,
+        -208
+      ],
+      "id": "1f25cbd6-f882-46a6-8bdd-718bd9b426ff",
+      "name": "Update Row In Sheet",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "aIc4SB823ps9oGfs",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "b859f23d-a7ae-4021-ab3e-595b3d76d163",
+              "name": "stage",
+              "value": "={{ (() => { try { const j = JSON.parse($json.content.parts[0].text.replace(/```json|```/g, '').trim()); return j.intent === 'BOOKED' ? 'Booked' : j.intent === 'ENGAGED' ? 'Engaged' : 'New'; } catch { return 'New'; } })() }}",
+              "type": "string"
+            },
+            {
+              "id": "708b4044-7e4b-477d-9999-b6b9c13e87af",
+              "name": "intent",
+              "value": "={{ (() => { try { const j = JSON.parse($json.content.parts[0].text.replace(/```json|```/g, '').trim()); return ['BOOKED','ENGAGED','GENERAL'].includes(j.intent) ? j.intent : 'GENERAL'; } catch { return 'GENERAL'; } })() }}",
+              "type": "string"
+            },
+            {
+              "id": "b2f207f4-4c97-484a-90cb-f54eb0e021c4",
+              "name": "budget",
+              "value": "={{ (() => { try { return JSON.parse($json.content.parts[0].text.replace(/```json|```/g, '').trim()).budget || ''; } catch { return ''; } })() }}",
+              "type": "string"
+            },
+            {
+              "id": "9aad96ca-fc6e-4290-b3fa-5297dbb28a28",
+              "name": "location",
+              "value": "={{ (() => { try { return JSON.parse($json.content.parts[0].text.replace(/```json|```/g, '').trim()).location || ''; } catch { return ''; } })() }}",
+              "type": "string"
+            },
+            {
+              "id": "f3c5d6c9-de91-47d4-9efe-ce4856200781",
+              "name": "property_type",
+              "value": "={{ (() => { try { return JSON.parse($json.content.parts[0].text.replace(/```json|```/g, '').trim()).property_type || ''; } catch { return ''; } })() }}",
+              "type": "string"
+            }
+          ]
+        },
+        "includeOtherFields": true,
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        480,
+        -96
+      ],
+      "id": "2fd1d201-a991-42e3-b2b9-cea4c1612623",
+      "name": "Edit Fields"
+    },
+    {
+      "parameters": {
+        "modelId": {
+          "__rl": true,
+          "value": "models/gemini-2.5-flash",
+          "mode": "list",
+          "cachedResultName": "Gemini 2.5 Flash"
+        },
+        "messages": {
+          "values": [
+            {
+              "content": "==You are an intent and entity extractor for a real estate enquiry chatbot.\n\nAnalyze this incoming message:\n{{ $('Normalize Incoming Message').item.json.message }}\n\nClassify \"intent\" into exactly one of:\n- BOOKED: The user wants to schedule a call or site visit.\n- ENGAGED: The user shares budget, location, property type, or requirements.\n- GENERAL: Greetings, vague questions, or anything else.\n\nExtract these fields if mentioned, otherwise use empty string \"\":\n- budget (e.g. \"80 lakhs\", \"1.2 Cr\")\n- location (e.g. \"Noida\", \"Gurgaon\")\n- property_type (e.g. \"2BHK\", \"3BHK\", \"Villa\", \"Flat\")\n\nReturn ONLY valid JSON with no markdown or extra text:\n{\"intent\":\"GENERAL\",\"budget\":\"\",\"location\":\"\",\"property_type\":\"\"}"
+            }
+          ]
+        },
+        "builtInTools": {},
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.googleGemini",
+      "typeVersion": 1.2,
+      "position": [
+        240,
+        80
+      ],
+      "id": "e3b6e8d1-5cdc-46db-b84c-aae44a463008",
+      "name": "Prepare Lead Update",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "5KkQT2UfaEGwEGYr",
+          "name": "Google Gemini(PaLM) Api account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "modelId": {
+          "__rl": true,
+          "value": "models/gemini-2.5-flash",
+          "mode": "list",
+          "cachedResultName": "Gemini 2.5 Flash"
+        },
+        "messages": {
+          "values": [
+            {
+              "content": "=You are EstateAssist AI, a helpful and concise real estate assistant on WhatsApp.\n\nCustomer Name: {{ $('Normalize Incoming Message').first().json.name || 'there' }}\nCustomer Message: {{ $('Normalize Incoming Message').first().json.message }}\nCurrent CRM Stage: {{ $json.stage || 'New' }}\nKnown Preferences:\n- Budget: {{ $json.budget || 'Not shared yet' }}\n- Location: {{ $json.location || 'Not shared yet' }}\n- Property Type: {{ $json.property_type || 'Not shared yet' }}\n\nInstructions:\n- Keep your reply natural, friendly, and short (2-3 sentences max).\n- If Current CRM Stage is \"Booked\": Confirm that their site visit / call request has been received and our team will reach out shortly to finalize the slot (if they didn't mention a date/time, ask for their preferred time). Do not claim an agent calendar invite is already booked.\n- If Current CRM Stage is \"Engaged\": Acknowledge the details they shared, ask for any missing preference (budget, location, or BHK), and offer to schedule a site visit when ready.\n- If Current CRM Stage is \"New\": Greet them warmly and ask what type of property they are looking for along with their preferred location or budget.\n\nReturn only the reply message text."
+            }
+          ]
+        },
+        "builtInTools": {},
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.googleGemini",
+      "typeVersion": 1.2,
+      "position": [
+        1344,
+        -64
+      ],
+      "id": "70b4eecd-7757-4a74-9bdb-d1b94fcbcce4",
+      "name": "Generate Chatbot Reply",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "5KkQT2UfaEGwEGYr",
+          "name": "Google Gemini(PaLM) Api account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ { reply: $json.content.parts[0].text.trim(), phone: $('Normalize Incoming Message').first().json.phone, intent: $('Edit Fields').first().json.intent } }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.5,
+      "position": [
+        1872,
+        48
+      ],
+      "id": "54d99640-5d38-436a-a4e0-b75e159dec96",
+      "name": "Respond to Webhook"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 4
+          },
+          "conditions": [
+            {
+              "id": "b4ecd75f-170a-4de7-b46c-86647429930c",
+              "leftValue": "={{ $('Normalize Incoming Message').first().json.channel }}",
+              "rightValue": "whatsapp",
+              "operator": {
+                "type": "string",
+                "operation": "equals",
+                "name": "filter.operator.equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.4,
+      "position": [
+        1664,
+        -64
+      ],
+      "id": "cf067a66-8f16-45dc-b4b7-f8b95907e45a",
+      "name": "Is WhatsApp?"
+    },
+    {
+      "parameters": {
+        "respondWith": "text",
+        "responseBody": "={{ `<?xml version=\"1.0\" encoding=\"UTF-8\"?><Response><Message>${$json.content.parts[0].text.trim().replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')}</Message></Response>` }}",
+        "options": {
+          "responseHeaders": {
+            "entries": [
+              {
+                "name": "Content-Type",
+                "value": "text/xml"
+              }
+            ]
+          }
+        }
+      },
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.5,
+      "position": [
+        1888,
+        -208
+      ],
+      "id": "7ea677ee-760a-4c66-92ba-17362b6fdf73",
+      "name": "Respond to TwiML"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Find Existing Lead": {
+      "main": [
+        [
+          {
+            "node": "Lead Exists?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Lead Exists?": {
+      "main": [
+        [
+          {
+            "node": "Update Row In Sheet",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Create New Lead",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Normalize Incoming Message": {
+      "main": [
+        [
+          {
+            "node": "Prepare Lead Update",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Webhook": {
+      "main": [
+        [
+          {
+            "node": "Normalize Incoming Message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Create New Lead": {
+      "main": [
+        [
+          {
+            "node": "Generate Chatbot Reply",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit Fields": {
+      "main": [
+        [
+          {
+            "node": "Find Existing Lead",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Prepare Lead Update": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Update Row In Sheet": {
+      "main": [
+        [
+          {
+            "node": "Generate Chatbot Reply",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Generate Chatbot Reply": {
+      "main": [
+        [
+          {
+            "node": "Is WhatsApp?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Respond to Webhook": {
+      "main": [
+        []
+      ]
+    },
+    "Is WhatsApp?": {
+      "main": [
+        [
+          {
+            "node": "Respond to TwiML",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Respond to Webhook",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "availableInMCP": true
+  },
+  "versionId": "bddceeb2-6185-4bf2-92db-32801071112f",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "d408b8e1b0674f56b35e8eb06cc23129a16e5cb2fff639d4b33d735d9bc7e604"
+  },
+  "nodeGroups": [],
+  "id": "KdkuhzjkoZAbdDzh",
+  "tags": []
+}
